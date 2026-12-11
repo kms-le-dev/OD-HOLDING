@@ -1,0 +1,539 @@
+.christmas-theme {
+  --noel-red: #b31217;
+  --noel-red-bright: #ed1c24;
+  --noel-green: #08783a;
+  --noel-green-light: #22a447;
+  --noel-gold: #f6c453;
+  --noel-cream: #fffaf0;
+  z-index: 2147483647;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.christmas-theme,
+.christmas-snow,
+.christmas-lights {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.christmas-theme {
+  z-index: 80;
+}
+
+.christmas-music-button {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2147483647;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  background: #c91c24;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(78, 7, 11, 0.28);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.christmas-music-button:hover,
+.christmas-music-button:focus-visible {
+  background: #08783a;
+  transform: translateY(-3px) scale(1.05);
+  outline: none;
+}
+
+.christmas-lights {
+  height: 7.5rem;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  width: min(42vw, 34rem);
+  opacity: 0.72;
+  overflow: hidden;
+  transform-origin: top right;
+  animation: christmasLights 3s ease-in-out infinite;
+}
+
+.christmas-lights img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right top;
+  mix-blend-mode: multiply;
+}
+
+.christmas-snow {
+  z-index: 2147483646;
+  overflow: hidden;
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -2rem;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.9);
+  animation: christmasSnowFall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+.christmas-image {
+  position: fixed;
+  z-index: 2147483645;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(64, 20, 20, 0.24));
+  user-select: none;
+}
+
+.christmas-tree {
+  bottom: 1.25rem;
+  left: -1.25rem;
+  width: clamp(90px, 11vw, 155px);
+  transform-origin: bottom center;
+  animation: christmasSway 4.2s ease-in-out infinite;
+}
+
+.christmas-santa {
+  right: -0.8rem;
+  bottom: 0.5rem;
+  width: clamp(82px, 9vw, 126px);
+  transform-origin: bottom center;
+  animation: christmasSanta 3.8s ease-in-out infinite;
+}
+
+.christmas-elf {
+  right: 7.2rem;
+  bottom: -1.1rem;
+  width: clamp(58px, 6vw, 82px);
+  transform-origin: bottom center;
+  animation: christmasElf 2.8s ease-in-out infinite;
+}
+
+.christmas-gifts {
+  bottom: 0.25rem;
+  left: clamp(75px, 10vw, 130px);
+  width: clamp(72px, 7vw, 105px);
+  animation: christmasBob 3.5s ease-in-out infinite;
+}
+
+.christmas-bell {
+  top: 5.2rem;
+  left: 1.1rem;
+  width: clamp(48px, 5vw, 72px);
+  transform-origin: top center;
+  animation: christmasBell 2.7s ease-in-out infinite;
+}
+
+.christmas-sleigh {
+  bottom: 0.15rem;
+  left: 50%;
+  width: clamp(95px, 12vw, 150px);
+  transform: translateX(-50%);
+  opacity: 0.88;
+  animation: christmasSleigh 7s ease-in-out infinite;
+}
+
+:root {
+  --noel-red: #b31217;
+  --noel-green: #08783a;
+  --noel-gold: #f6c453;
+  --noel-cream: #fffaf0;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 5% 12%, rgba(179, 18, 23, 0.035), transparent 18rem),
+    radial-gradient(circle at 95% 8%, rgba(8, 120, 58, 0.05), transparent 20rem);
+}
+
+body.christmas-theme-active {
+  background-color: #b31217;
+  background-image:
+    radial-gradient(circle at 8% 5%, rgba(246, 196, 83, 0.24), transparent 24rem),
+    radial-gradient(circle at 92% 8%, rgba(34, 164, 71, 0.3), transparent 26rem),
+    linear-gradient(145deg, #a90f14 0%, #c91c24 48%, #08783a 100%);
+  background-attachment: fixed;
+  transition: background-color 500ms ease, background-image 500ms ease;
+}
+
+body.christmas-theme-active #root {
+  min-height: 100vh;
+  background:
+    linear-gradient(145deg, rgba(169, 15, 20, 0.94), rgba(201, 28, 36, 0.86), rgba(8, 120, 58, 0.9));
+}
+
+body.christmas-theme-active #root .max-w-7xl {
+  min-height: 100vh;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background:
+    linear-gradient(145deg, rgba(169, 15, 20, 0.97), rgba(201, 28, 36, 0.94), rgba(8, 120, 58, 0.92)) !important;
+  color: #fffaf0;
+  box-shadow: 0 20px 60px rgba(78, 7, 11, 0.22);
+}
+
+body.christmas-theme-active .es-root,
+body.christmas-theme-active .ecommerce-container,
+body.christmas-theme-active .appgestion,
+body.christmas-theme-active .appmobile,
+body.christmas-theme-active .maintenance,
+body.christmas-theme-active .maintenancePage,
+body.christmas-theme-active .saas,
+body.christmas-theme-active .portfolio,
+body.christmas-theme-active .siteweb,
+body.christmas-theme-active .sitevitrine,
+body.christmas-theme-active .maintenanceweb {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(246, 196, 83, 0.22), transparent 20rem),
+    linear-gradient(145deg, #a90f14 0%, #c91c24 48%, #08783a 100%) !important;
+  color: #fffaf0;
+}
+
+body.christmas-theme-active .es-root .stage,
+body.christmas-theme-active .es-root .photo-wrap,
+body.christmas-theme-active .es-root .orbit-right,
+body.christmas-theme-active .es-root .galaxy-glow {
+  background: transparent !important;
+}
+
+body.christmas-theme-active .es-root .stage {
+  border-radius: 2rem;
+  box-shadow: 0 18px 50px rgba(78, 7, 11, 0.22);
+}
+
+body.christmas-theme-active .es-root .eyebrow {
+  color: #ffffff !important;
+}
+
+body.christmas-theme-active .hero-section-description,
+body.christmas-theme-active .hero-description {
+  color: #ffffff !important;
+}
+
+body.christmas-theme-active #fonctionnalite h5,
+body.christmas-theme-active #prestations h5,
+body.christmas-theme-active .serviceCard h3,
+body.christmas-theme-active .serviceCard h4,
+body.christmas-theme-active .card h3,
+body.christmas-theme-active .card h4,
+body.christmas-theme-active .cards h3,
+body.christmas-theme-active .cards h4 {
+  color: #c91c24 !important;
+}
+
+body.christmas-theme-active .es-root .photo-wrap {
+  background: #ffffff !important;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+body.christmas-theme-active .es-root .photo-wrap img {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+}
+
+body.christmas-theme-active .offer-section {
+  border-color: rgba(201, 28, 36, 0.28) !important;
+  background:
+    radial-gradient(ellipse at 2% 0%, rgba(201, 28, 36, 0.12), transparent 35%),
+    linear-gradient(145deg, #fffaf0 0%, #ffffff 48%, #fff1f1 100%) !important;
+  box-shadow: 0 24px 70px rgba(179, 18, 23, 0.16) !important;
+}
+
+body.christmas-theme-active .offer-kicker,
+body.christmas-theme-active .offer-button,
+body.christmas-theme-active .offer-card .offer-button,
+body.christmas-theme-active .offer-preview-content .offer-button {
+  background: linear-gradient(135deg, #ed1c24, #a90f14) !important;
+  box-shadow: 0 7px 16px rgba(179, 18, 23, 0.24) !important;
+}
+
+body.christmas-theme-active .offer-copy h2 span,
+body.christmas-theme-active .offer-copy h2 span::after,
+body.christmas-theme-active .offer-trust-list li svg,
+body.christmas-theme-active .offer-category,
+body.christmas-theme-active .offer-feature-list svg,
+body.christmas-theme-active .offer-details-button,
+body.christmas-theme-active .offer-gallery-hint {
+  color: #c91c24 !important;
+}
+
+body.christmas-theme-active .offer-tag {
+  border-color: #f1b7ba !important;
+  background: #fff0f1 !important;
+  color: #a90f14 !important;
+}
+
+body.christmas-theme-active .offer-card {
+  border-color: #f0d1d2 !important;
+}
+
+body.christmas-theme-active .offer-card:hover {
+  border-color: rgba(201, 28, 36, 0.48) !important;
+}
+
+body.christmas-theme-active .offer-image-trigger {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(201, 28, 36, 0.12), transparent 45%),
+    #fff5f5 !important;
+}
+
+body.christmas-theme-active #prestations a,
+body.christmas-theme-active #prestations button,
+body.christmas-theme-active #fonctionnalite a,
+body.christmas-theme-active #fonctionnalite button {
+  background-color: #c91c24 !important;
+  border-color: #c91c24 !important;
+  color: #ffffff !important;
+}
+
+body.christmas-theme-active #contact,
+body.christmas-theme-active #contact h2,
+body.christmas-theme-active #contact label,
+body.christmas-theme-active #contact input,
+body.christmas-theme-active #contact textarea,
+body.christmas-theme-active #contact a {
+  color: #111111 !important;
+}
+
+body.christmas-theme-active #contact a {
+  background: #fffaf0 !important;
+  border: 1px solid #c91c24;
+  box-shadow: 0 8px 20px rgba(78, 7, 11, 0.14);
+}
+
+body.christmas-theme-active #contact button[type="submit"] {
+  color: #111111 !important;
+  background: #c91c24 !important;
+  border: 1px solid #c91c24;
+  box-shadow: 0 8px 20px rgba(179, 18, 23, 0.24);
+}
+
+body.christmas-theme-active #contact button[type="submit"]:hover {
+  background: #a90f14 !important;
+}
+
+body.christmas-theme-active footer,
+body.christmas-theme-active footer a,
+body.christmas-theme-active footer div,
+body.christmas-theme-active .stats h2,
+body.christmas-theme-active .stats span,
+body.christmas-theme-active .stats p,
+body.christmas-theme-active .cta h2,
+body.christmas-theme-active .cta p,
+body.christmas-theme-active .hero h1,
+body.christmas-theme-active .hero h2,
+body.christmas-theme-active .hero p,
+body.christmas-theme-active .heroContent h1,
+body.christmas-theme-active .heroContent h2,
+body.christmas-theme-active .heroContent p,
+body.christmas-theme-active .heroText h1,
+body.christmas-theme-active .heroText h2,
+body.christmas-theme-active .heroText p,
+body.christmas-theme-active .content h1,
+body.christmas-theme-active .content h2,
+body.christmas-theme-active .content p {
+  color: #ffffff !important;
+}
+
+body.christmas-theme-active .appgestion .stats,
+body.christmas-theme-active .appmobile .stats,
+body.christmas-theme-active .maintenance .stats,
+body.christmas-theme-active .maintenancePage .stats,
+body.christmas-theme-active .ecommerce-container .stats,
+body.christmas-theme-active .saas .stats,
+body.christmas-theme-active .portfolio .stats,
+body.christmas-theme-active .siteweb .stats,
+body.christmas-theme-active .sitevitrine .stats,
+body.christmas-theme-active .maintenanceweb .stats {
+  background: rgba(169, 15, 20, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+body.christmas-theme-active .cta,
+body.christmas-theme-active .appgestion .cta,
+body.christmas-theme-active .appmobile .cta,
+body.christmas-theme-active .maintenance .cta,
+body.christmas-theme-active .maintenancePage .cta,
+body.christmas-theme-active .ecommerce-container .cta,
+body.christmas-theme-active .saas .cta,
+body.christmas-theme-active .portfolio .cta,
+body.christmas-theme-active .siteweb .cta,
+body.christmas-theme-active .sitevitrine .cta,
+body.christmas-theme-active .maintenanceweb .cta {
+  background: #c91c24 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+body.christmas-theme-active footer {
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  text-align: center;
+}
+
+body.christmas-theme-active .install-prompt {
+  width: min(23rem, calc(100vw - 1.5rem));
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-color: rgba(179, 18, 23, 0.3);
+  background: rgba(255, 250, 240, 0.98);
+}
+
+body.christmas-theme-active .install-prompt-icon {
+  flex-basis: 2.1rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: #b31217;
+  color: #ffffff;
+}
+
+body.christmas-theme-active .install-prompt-content strong {
+  font-size: 0.82rem;
+}
+
+body.christmas-theme-active .install-prompt-content p {
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+body.christmas-theme-active .install-prompt-button {
+  padding: 0.48rem 0.65rem;
+  background: #08783a;
+  font-size: 0.72rem;
+  transition: background 500ms ease;
+}
+
+.christmas-theme ~ * button,
+.christmas-theme ~ * a {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+}
+
+.christmas-theme:not(:first-child) {
+  /* Le thème reste indépendant des composants de page. */
+}
+
+@keyframes christmasSnowFall {
+  0% {
+    transform: translate3d(0, -3vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift), 112vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes christmasLights {
+  0%, 100% { filter: brightness(0.9) saturate(1); }
+  50% { filter: brightness(1.25) saturate(1.15); }
+}
+
+@keyframes christmasSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes christmasSanta {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes christmasElf {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-6px); }
+}
+
+@keyframes christmasBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes christmasBell {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes christmasSleigh {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@media (max-width: 640px) {
+  .christmas-lights {
+    top: 5.5rem;
+    width: 60vw;
+    height: 5.5rem;
+    opacity: 0.62;
+  }
+
+  .christmas-elf,
+  .christmas-sleigh {
+    display: none;
+  }
+
+  .christmas-bell {
+    top: 4.6rem;
+  }
+
+  body.christmas-theme-active .install-prompt {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: min(16.5rem, calc(100vw - 1rem));
+    gap: 0.45rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 10px;
+  }
+
+  body.christmas-theme-active .install-prompt-icon {
+    display: none;
+  }
+
+  body.christmas-theme-active .install-prompt-content strong {
+    font-size: 0.68rem;
+  }
+
+  body.christmas-theme-active .install-prompt-content p {
+    max-width: 10.5rem;
+    margin-top: 0.1rem;
+    font-size: 0.56rem;
+  }
+
+  body.christmas-theme-active .install-prompt-button {
+    padding: 0.38rem 0.52rem;
+    border-radius: 7px;
+    font-size: 0.62rem;
+  }
+
+  body.christmas-theme-active .install-close {
+    top: 0.15rem;
+    right: 0.15rem;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  body.christmas-theme-active .install-close svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow,
+  .christmas-image,
+  .christmas-lights {
+    animation: none;
+  }
+
+  .christmas-snow {
+    display: none;
+  }
+}

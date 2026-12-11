@@ -43,7 +43,8 @@ const InstallPrompt = () => {
   }, []);
 
   const handleInstall = async () => {
-    if (isIos || !installEvent) return;
+    if (isIos) return;
+    if (!installEvent) return;
 
     setIsInstalling(true);
     await installEvent.prompt();
@@ -77,16 +78,14 @@ const InstallPrompt = () => {
           <p>Installez l’application pour la retrouver rapidement sur votre téléphone.</p>
         )}
       </div>
-      {!isIos && (
-        <button
-          className="install-prompt-button"
-          type="button"
-          onClick={handleInstall}
-          disabled={isInstalling}
-        >
-          {isInstalling ? "Installation..." : "Installer"}
-        </button>
-      )}
+      <button
+        className="install-prompt-button"
+        type="button"
+        onClick={handleInstall}
+        disabled={!isIos && isInstalling}
+      >
+        {isInstalling ? "Installation..." : "Installer"}
+      </button>
     </aside>
   );
 };

@@ -177,7 +177,7 @@ export default function EngineerShowcase() {
         //   box-shadow:
         //     0 40px 70px -30px rgba(15, 27, 51, 0.22),
         //     0 0 0 1px rgba(15, 27, 51, 0.05);
-          background: #fff;
+          background: #ffffff;
         }
 
         .photo-wrap img {

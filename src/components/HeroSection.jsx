@@ -68,7 +68,7 @@ const HeroSection = () => {
         Digitalisez vos projets, propulsez
         <span className="bg-gradient-to-r from-blue-500 to-red-800 text-transparent bg-clip-text"> votre entreprise vers l’avenir</span>
       </h1>
-      <p className="mt-10 text-lg text-center text-neutral-500 max-w-4xl">
+      <p className="hero-section-description mt-10 text-lg text-center text-neutral-500 max-w-4xl">
         Chez OD Holding, nous accompagnons les entreprises et les porteurs de projets dans leur transformation digitale.
         Notre mission est de concevoir des logiciels sur mesure, performants et intuitifs, qui répondent précisément à vos besoins.
       </p>
